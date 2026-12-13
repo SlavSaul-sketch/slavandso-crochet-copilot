@@ -119,11 +119,10 @@ def test_image_message_carries_a_reference(client, db, logged_in, fake):
     assert user_msg.has_image is True and "[image img_" in user_msg.content
 
 
-def test_system_prompt_names_the_real_branches(client, db):
-    # Issue #3: unnamed, the model made one up ("Haifa") for its examples.
+def test_system_prompt_introduces_the_crochet_assistant(client, db):
     text = agent_module.build_system(db)[0]["text"]
-    for branch in ("Tel Aviv - Florentin", "Tel Aviv - Dizengoff", "Ramat Gan", "Herzliya"):
-        assert branch in text
+    assert "עוזרת הסריגה של Slav&So" in text
+    assert "יסודות בשורות" in text
     assert "{{" not in text
 
 

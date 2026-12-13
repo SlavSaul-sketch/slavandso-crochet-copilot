@@ -1,66 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bakery Copilot</title>
+  <title>עוזרת הסריגה של Slav&amp;So</title>
   <link rel="stylesheet" href="/static/styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <div id="login" class="modal hidden" role="dialog" aria-labelledby="login-title">
+  <main id="login" class="modal hidden" aria-labelledby="login-title">
     <form id="login-form" class="card">
-      <p class="kicker">BAKERY COPILOT</p>
-      <h1 id="login-title">Sign in</h1>
-      <label>Your name<input id="login-name" name="name" autocomplete="username" required minlength="2" maxlength="40" placeholder="Dana"></label>
-      <label>Team password<input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
-      <button type="submit" class="primary">Enter</button>
+      <p class="wordmark" dir="ltr">Slav&amp;So</p>
+      <h1 id="login-title">עוזרת הסריגה</h1>
+      <label for="login-name">השם שלך</label>
+      <input id="login-name" name="name" autocomplete="username" required minlength="2" maxlength="40">
+      <label for="login-password">סיסמת כניסה</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary">כניסה לצ׳אט</button>
       <p id="login-error" class="error" role="alert"></p>
     </form>
-  </div>
+  </main>
 
   <div id="app" class="app hidden">
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="ניהול שיחות">
       <div class="brand">
-        <span class="dot"></span>
-        <div><strong>Bakery Copilot</strong><small id="who"></small></div>
+        <strong class="wordmark" dir="ltr">Slav&amp;So</strong>
+        <small id="who"></small>
       </div>
-      <button id="new-chat" class="primary wide">+ New chat</button>
-      <nav id="conversations" class="conversations" aria-label="Conversations"></nav>
+      <button id="new-chat" class="primary wide" type="button">שיחה חדשה <span aria-hidden="true">+</span></button>
+      <nav id="conversations" class="conversations" aria-label="שיחות קודמות"></nav>
       <div class="sidebar-foot">
-        <button id="toggle-invoices" class="ghost">Invoices</button>
-        <button id="logout" class="ghost">Sign out</button>
+        <button id="logout" class="ghost" type="button">יציאה</button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <h2 id="conv-title">New chat</h2>
-        <span id="status" class="status"></span>
+        <h1 id="conv-title" dir="auto">עוזרת הסריגה</h1>
+        <span id="status" class="status" role="status"></span>
       </header>
-
-      <section id="messages" class="messages" aria-live="polite"></section>
-
-      <form id="composer" class="composer">
-        <label class="attach" title="Attach an invoice photo">
-          <input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
-          <span>📎</span>
-        </label>
-        <textarea id="input" rows="1" placeholder="Ask about sales, or attach an invoice…" required></textarea>
-        <button id="send" type="submit" class="primary">Send</button>
-      </form>
-      <p id="attachment" class="attachment hidden"></p>
+      <section id="messages" class="messages" aria-label="הודעות"></section>
+      <div class="composer-wrap">
+        <p id="attachment" class="attachment hidden" role="status"></p>
+        <form id="composer" class="composer">
+          <label class="attach" title="צירוף תמונת סריגה">
+            <input id="image" type="file" aria-label="צירוף תמונת סריגה" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span aria-hidden="true">📎</span>
+          </label>
+          <textarea id="input" rows="1" maxlength="4000" aria-label="השאלה שלך" placeholder="מה תרצי לשאול על הסריגה שלך?"></textarea>
+          <button id="send" type="submit" class="primary">שליחה</button>
+        </form>
+      </div>
     </main>
-
-    <aside id="invoices" class="panel hidden" aria-label="Recent invoices">
-      <header><h3>Recent invoices</h3><button id="close-invoices" class="ghost">✕</button></header>
-      <table>
-        <thead><tr><th>Date</th><th>Supplier</th><th>Amount</th><th>Status</th></tr></thead>
-        <tbody id="invoice-rows"></tbody>
-      </table>
-    </aside>
   </div>
 
-  <script src="/static/app.js" defer></script>
+  <template id="chat-welcome">
+    <div class="empty">
+      <h2>איפה נתקעת בסריגה?</h2>
+      <p>כתבי שאלה, צרפי תמונה או בחרי שאלה להתחלה.</p>
+      <div class="hints" aria-label="שאלות לדוגמה">
+        <button class="hint" type="button">למה העיגול שלי מתקער?</button>
+        <button class="hint" type="button">מה כדאי ללמוד אחרי עיגול?</button>
+        <button class="hint" type="button">איזה חוט מתאים להתחלה?</button>
+      </div>
+    </div>
+  </template>
 </body>
 </html>
