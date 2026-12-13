@@ -1,7 +1,7 @@
 // Chat interface for the Slav&So crochet assistant.
 (() => {
   const $ = (id) => document.getElementById(id);
-  const assistant = "עוזרת הסריגה";
+  const assistant = "מאמנת הסריגה שלך";
   const imageMessage = "צירפתי תמונה של הסריגה שלי. עזרי לי להבין מה ניתן לזהות בה.";
   const imageTypes = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
   const state = { user: null, conversations: [], current: null, image: null, streaming: false };

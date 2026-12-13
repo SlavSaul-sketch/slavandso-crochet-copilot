@@ -121,7 +121,7 @@ def test_image_message_carries_a_reference(client, db, logged_in, fake):
 
 def test_system_prompt_introduces_the_crochet_assistant(client, db):
     text = agent_module.build_system(db)[0]["text"]
-    assert "עוזרת הסריגה של Slav&So" in text
+    assert "מאמנת הסריגה שלך | Slav&So" in text
     assert "יסודות בשורות" in text
     assert "{{" not in text
 
